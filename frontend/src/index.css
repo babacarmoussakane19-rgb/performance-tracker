@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/schibsted-grotesk';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+
+  --background: #f4f7f5;
+  --foreground: #16201c;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --primary: #0f6b50;
+  --primary-foreground: #ffffff;
+  --secondary: #e9efec;
+  --muted: #edf2ef;
+  --muted-foreground: #586660;
+  --accent: #e6efea;
+  --destructive: #c22f31;
+  --border: #dfe6e2;
+  --input: #cbd6d0;
+  --ring: #2f8f6d;
+
+  /* The sidebar keeps its own dark surface in both themes. */
+  --sidebar: #12211b;
+  --sidebar-foreground: #b4c7be;
+  --sidebar-active: #20382e;
+
+  /* Charts. Categorical hues were validated for colour-blind separation on --card. */
+  --series: #0f6b50;
+  --grid: #e7ece9;
+  --heat-0: #e6ebe8;
+  --heat-1: #86c0a8;
+  --heat-2: #4fa383;
+  --heat-3: #2a8262;
+  --heat-4: #0f5d45;
+  --c-blue: #257de0;
+  --c-orange: #f47230;
+  --c-aqua: #00b894;
+  --c-yellow: #f2a600;
+  --c-magenta: #ee7fac;
+  --c-green: #008a17;
+  --c-violet: #6a4ce2;
+  --c-red: #ec4647;
+  --c-slate: #71807a;
+
+  --good: #04703f;
+  --warn: #965200;
+  --bad: #b3282a;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0e1311;
+  --foreground: #e7eeea;
+  --card: #171d1b;
+  --popover: #1c2320;
+  --primary: #4fc39c;
+  --primary-foreground: #07130e;
+  --secondary: #232c28;
+  --muted: #202825;
+  --muted-foreground: #98a8a1;
+  --accent: #25302b;
+  --destructive: #e4605f;
+  --border: #29332f;
+  --input: #3a4742;
+  --ring: #4fc39c;
+
+  --sidebar: #0a0f0d;
+  --sidebar-active: #1b2823;
+
+  --series: #4fc39c;
+  --grid: #27302c;
+  --heat-0: #252e2a;
+  --heat-1: #1f5a46;
+  --heat-2: #2a7d61;
+  --heat-3: #36a17e;
+  --heat-4: #5cc9a3;
+  --c-blue: #338ced;
+  --c-orange: #e76624;
+  --c-aqua: #00a888;
+  --c-yellow: #d28e05;
+  --c-magenta: #e24d8b;
+  --c-green: #0aac23;
+  --c-violet: #9887ef;
+  --c-red: #eb6263;
+  --c-slate: #8b9a94;
+
+  --good: #5fd39a;
+  --warn: #efb04f;
+  --bad: #f28b8b;
+}
+
+@theme inline {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  .recharts-surface:focus,
+  .recharts-surface *:focus {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
