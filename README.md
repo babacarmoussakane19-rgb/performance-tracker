@@ -1,140 +1,136 @@
-# Personal Performance Tracker
+##Application de suivi d'habitudes et d'analyse de progression personnelle.
 
-*Application de tracking d'habitudes.*
+Personal Performance Tracker est un projet de développement visant à concevoir une application permettant de suivre ses habitudes quotidiennes, de mesurer ses performances et d'analyser leur évolution dans le temps.
 
-Track habits as measurable data, not just ticks in a box. Log what you did, partial progress
-included, and get streaks, consistency scores, trends and weekly and monthly reports computed
-from your own entries.
+L'objectif est de dépasser la simple checklist en transformant les activités quotidiennes en données exploitables grâce à des statistiques, des visualisations et des rapports périodiques.
 
-![Dashboard](docs/screenshots/dashboard.png)
 
-| Analytics | Tracking on a phone (dark theme) |
-|---|---|
-| ![Analytics](docs/screenshots/analytics.png) | <img src="docs/screenshots/tracking-mobile.png" alt="Tracking on a phone" width="280"> |
+ Objectifs du projet
 
-*Screenshots use generated sample data. The application itself ships without any.*
+Suivre ses habitudes et objectifs personnels au quotidien.
 
-## Features
+Maintenir des séries de jours consécutifs de réussite (streaks).
 
-- **Habits** of five types (yes/no, amount, duration, count, rating) with four schedules: every
-  day, chosen weekdays, several times a week, or a total per week. Archive, restore, categories,
-  colours, icons.
-- **Daily tracking** with partial completion (45 of 60 minutes is 75%), notes, and navigation to
-  any past day. One entry per habit and day, enforced by the database.
-- **Streaks** recomputed from history. Days off never break them, and neither does today until it
-  is over. "Several times a week" habits have streaks in weeks.
-- **Dashboard** with a 26-week heatmap, today's open habits, weekly productivity and insights.
-- **Analytics** for the week, the month, 7, 30 or 90 days or any range up to a year, overall and
-  per habit. Every chart can be switched to a table.
-- **Reports** for each finished week and month, with PDF export.
-- **Goals** (totals, streaks, recurring targets) with milestones and a projected date.
-- **Insights** from fixed rules, for example a falling completion rate or a target set too high.
-  Links between two habits are worded as associations, never as causes.
-- **Accounts** with Argon2id password hashing, httpOnly session cookies and strict data isolation.
-- Light and dark themes, on desktop, tablet and phone.
+Mesurer sa régularité et ses performances.
 
-Comparisons are only shown when there is enough history on both sides. Otherwise the app says why.
+Visualiser sa progression grâce à des graphiques.
 
-### Known limits
+Générer des rapports hebdomadaires et mensuels.
 
-- Reminders only appear while the app is open in a browser tab. There is no push or email.
-- There is no "forgot password" flow, because the app does not send email.
-- Failed sign-ins are throttled in the memory of each API process
-  (see [Deployment](docs/DEPLOYMENT.md)).
+Exploiter les données collectées pour identifier des tendances et améliorer ses habitudes.
 
-## Technology
+Explorer, à terme, des fonctionnalités d'analyse avancée et d'intelligence artificielle.
 
-| Layer | Choice |
-|---|---|
-| API | Python 3.10+, FastAPI, Pydantic 2, SQLAlchemy 2, Alembic |
-| Database | PostgreSQL 14+ |
-| Web | React 19, TypeScript (strict), Vite, Tailwind CSS 4, shadcn/ui, Recharts, TanStack Query, React Hook Form, Zod |
-| Delivery | Docker Compose, nginx, GitHub Actions |
+ Fonctionnalités prévues
 
-How the pieces fit, the scoring rules and the database design are explained in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+1. Gestion des habitudes
 
-## Run it locally
+Créer, modifier et supprimer des habitudes.
 
-You need Python 3.10+, Node.js 22.12+ and PostgreSQL 14+. Commands are for PowerShell, from the
-root of the repository.
+Définir une fréquence et un objectif.
 
-**1. Database.** On Windows with PostgreSQL installed, this starts a separate cluster on port 5433.
-It does not touch your existing PostgreSQL service and needs no password:
+Choisir une unité de mesure : minutes, heures, pages, répétitions, séances, etc.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/dev-db.ps1 start   # or: stop, status
-```
+Organiser les habitudes par catégories.
 
-With any other PostgreSQL, create the databases `performance_tracker` and
-`performance_tracker_test`, and set their addresses in the next steps.
+Consulter l'historique de chaque habitude.
 
-**2. API**, on http://localhost:8000 (interactive documentation at `/docs`):
+2. Suivi quotidien
 
-```powershell
-python -m venv .venv
-.venv\Scripts\pip install -r backend\requirements-dev.txt
-copy backend\.env.example backend\.env      # then set JWT_SECRET
-cd backend
-..\.venv\Scripts\python -m alembic upgrade head
-..\.venv\Scripts\python -m uvicorn app.main:app --reload
-```
+Enregistrer les réalisations de chaque journée.
 
-**3. Web**, in a second terminal, on http://localhost:5173:
+Suivre des objectifs binaires (réalisé / non réalisé).
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+Enregistrer des valeurs quantitatives : durée, nombre de répétitions, pages lues, etc.
 
-Open http://localhost:5173 and create an account.
+Ajouter des notes pour contextualiser les performances.
 
-### With Docker
+3. Streaks et régularité
 
-```powershell
-copy .env.example .env      # then set POSTGRES_PASSWORD and JWT_SECRET
-docker compose up --build
-```
+Calculer le streak actuel.
 
-The application is on http://localhost:8080. Migrations run automatically.
+Identifier le meilleur streak atteint.
 
-## Configuration
+Mesurer le taux de réalisation des objectifs.
 
-`backend/.env` for local development:
+Visualiser les jours réussis et les jours manqués.
 
-| Variable | Required | Meaning |
-|---|---|---|
-| `DATABASE_URL` | yes | `postgresql+psycopg2://user:password@host:port/name` |
-| `JWT_SECRET` | yes | Signs sessions, 32 characters or more |
-| `ACCESS_TOKEN_MINUTES` | no | Session length, 7 days by default |
-| `COOKIE_SECURE` | no | `true` by default. `false` only for plain HTTP on localhost |
-| `CORS_ORIGINS` | no | Only if the web app is served from another origin |
+4. Tableau de bord et visualisation
 
-## Development
+Consulter un résumé des performances quotidiennes.
 
-| Task | Command | From |
-|---|---|---|
-| Backend tests | `..\.venv\Scripts\python -m pytest` | `backend` |
-| Lint and format | `..\.venv\Scripts\python -m ruff check .` and `ruff format .` | `backend` |
-| New migration | `..\.venv\Scripts\python -m alembic revision --autogenerate -m "..."` | `backend` |
-| Frontend tests | `npm test` | `frontend` |
-| Lint, format, build | `npm run lint`, `npm run format`, `npm run build` | `frontend` |
-| Regenerate API types | `.venv\Scripts\python scripts\export-openapi.py`, then `npm run gen:api` in `frontend` | root |
+Visualiser l'évolution des habitudes.
 
-Backend tests run on a real PostgreSQL database, built by the real migrations, and every test is
-rolled back. They use `performance_tracker_test` on port 5433 unless `TEST_DATABASE_URL` is set,
-and refuse any database whose name does not end in `_test`.
+Comparer les résultats sur différentes périodes.
 
-## Project status
+Afficher des indicateurs de régularité et de progression.
 
-Version 1 is functional: everything under *Features* is implemented and covered by the checks
-described in the [development log](docs/DEVELOPMENT_LOG.md), which also lists what remains.
+5. Rapports périodiques
 
-### Roadmap
+Générer des bilans hebdomadaires et mensuels.
 
-- Password reset by email, then email or push reminders.
-- Several sessions of one habit on the same day.
-- Export of all raw data.
-- AI module: questions in plain language, recommendations, trend detection and prediction. The
-  architecture is prepared for it, but nothing of it exists yet.
+Comparer les performances avec les périodes précédentes.
+
+Identifier les habitudes les plus régulières.
+
+Repérer les objectifs nécessitant davantage d'attention.
+
+6. Analyse avancée — évolutions futures
+
+Étudier les tendances de progression.
+
+Analyser les relations entre différentes habitudes.
+
+Détecter les baisses de régularité.
+
+Explorer des recommandations personnalisées à partir des données collectées.
+
+Technologie
+
+Langage principal du backend    Python
+
+Développement de l'API REST     FastAPI
+
+Stockage relationnel des données PostgreSQL
+
+SQLAlchemy  Interaction avec la base de données
+
+Validation et structuration des données    Pydantic
+
+Tests automatisés            Pytest
+
+Interface utilisateur prévue   React
+
+Analyse des données    Pandas / NumPy
+
+Visualisation des performances prévue   Plotly
+
+
+Les technologies seront intégrées progressivement au fil du développement.
+
+ Architecture envisagée
+
+```text
+personal-performance-tracker/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/          # Endpoints de l'API
+│   │   ├── models/       # Modèles de données
+│   │   ├── schemas/      # Validation des données
+│   │   ├── services/     # Logique métier
+│   │   ├── database.py   # Configuration de la base
+│   │   └── main.py       # Point d'entrée FastAPI
+│   │
+│   ├── tests/            # Tests automatisés
+│   └── requirements.txt
+│
+├── frontend/             # Interface React (à développer)
+│
+├── .gitignore
+└── README.md
+
+
+
+Cette architecture pourra évoluer selon les besoins du projet.
+
