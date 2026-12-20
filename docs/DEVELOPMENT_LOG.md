@@ -24,11 +24,8 @@
 - Pages reviewed with generated data on desktop and phone, and partly in the dark theme.
 - Migrations applied, reverted and applied again.
 
-**Not checked**
-
-- Docker images and the Compose stack were never built: Docker was not available. The CI job
-  `images` does it on the first push.
-- The GitHub Actions workflow has not run yet.
+- The GitHub Actions workflow passed on pull request 1, including the job that builds the Docker
+  images and starts the whole stack.
 
 **Changes to existing files**
 
@@ -36,4 +33,4 @@
   tools moved to `requirements-dev.txt`.
 - Compiled `__pycache__` files are no longer tracked by Git.
 
-**Remaining:** see *Known limits* and *Roadmap* in the README.
+**Remaining:** see *Limites actuelles* and *Prochaines étapes* in the README.
